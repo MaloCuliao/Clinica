@@ -1,0 +1,1206 @@
+<!DOCTYPE html>
+<html lang="es" style="color-scheme: light; background-color: #FFFFFF;">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+    <meta name="color-scheme" content="light">
+    <meta name="theme-color" content="#FFFFFF">
+    <title>Real Dent - Clínica Odontológica | San Fernando</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* Reset y Box Sizing Global */
+        *, *::before, *::after {
+            box-sizing: border-box;
+        }
+
+        :root {
+            color-scheme: light;
+            --bg-white: #FFFFFF;
+            --bg-slate: #F8FAFC;
+            --bg-soft: #F0F9FF;
+            --text-dark: #0F172A;
+            --text-muted: #475569;
+            --border: #E2E8F0;
+            --primary: #0284C7;
+            --primary-hover: #0369A1;
+            --wa: #16A34A;
+            --wa-hover: #15803D;
+        }
+
+        html, body {
+            margin: 0;
+            padding: 0;
+            overflow-x: hidden;
+            width: 100%;
+            color-scheme: light;
+            background-color: #FFFFFF !important;
+            color: #0F172A !important;
+            font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            font-size: 16px;
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+            scroll-behavior: smooth;
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        img {
+            max-width: 100%;
+            display: block;
+        }
+
+        .container {
+            max-width: 1120px;
+            width: 100%;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Tipografía base consistente */
+        h1, h2, h3, p {
+            margin-top: 0;
+        }
+
+        .hero-title {
+            font-size: clamp(1.85rem, 4.5vw, 2.85rem);
+            font-weight: 700;
+            line-height: 1.15;
+            letter-spacing: -0.025em;
+            color: var(--text-dark);
+            margin-bottom: 16px;
+        }
+
+        .hero-title span {
+            color: var(--primary);
+        }
+
+        .section-h2 {
+            font-size: clamp(1.5rem, 3vw, 2.15rem);
+            font-weight: 700;
+            line-height: 1.2;
+            letter-spacing: -0.02em;
+            color: var(--text-dark);
+            margin-bottom: 12px;
+        }
+
+        .section-subtitle {
+            font-size: 1rem;
+            line-height: 1.6;
+            color: var(--text-muted);
+            margin: 0;
+        }
+
+        /* Botones consistentes (mínimo 44px de altura táctil) */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            min-height: 44px;
+            padding: 10px 20px;
+            font-size: 0.95rem;
+            font-weight: 600;
+            line-height: 1.2;
+            border-radius: 10px;
+            border: 1px solid transparent;
+            cursor: pointer;
+            transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.1s ease;
+            text-align: center;
+            font-family: inherit;
+        }
+
+        .btn:active {
+            transform: scale(0.98);
+        }
+
+        .btn-primary {
+            background-color: var(--primary);
+            color: #FFFFFF;
+        }
+
+        .btn-primary:hover {
+            background-color: var(--primary-hover);
+        }
+
+        .btn-wa {
+            background-color: var(--wa);
+            color: #FFFFFF;
+        }
+
+        .btn-wa:hover {
+            background-color: var(--wa-hover);
+        }
+
+        .btn-outline {
+            background-color: #FFFFFF;
+            color: var(--text-dark);
+            border-color: #CBD5E1;
+        }
+
+        .btn-outline:hover {
+            background-color: var(--bg-slate);
+        }
+
+        /* Sticky Header */
+        .site-header {
+            position: sticky;
+            top: 0;
+            z-index: 40;
+            height: 68px;
+            background-color: rgba(255, 255, 255, 0.96);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            border-bottom: 1px solid var(--border);
+            width: 100%;
+        }
+
+        .header-inner {
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+        }
+
+        .brand {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 700;
+            font-size: 1.125rem;
+            color: var(--text-dark);
+            letter-spacing: -0.02em;
+            flex-shrink: 0;
+        }
+
+        .brand-icon {
+            width: 36px;
+            height: 36px;
+            border-radius: 10px;
+            background-color: var(--bg-soft);
+            border: 1px solid #BAE6FD;
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .nav-desktop {
+            display: none;
+            align-items: center;
+            gap: 28px;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 24px;
+            font-size: 0.95rem;
+            font-weight: 500;
+            color: var(--text-muted);
+        }
+
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+
+        .menu-toggle {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 44px;
+            height: 44px;
+            border-radius: 10px;
+            border: 1px solid var(--border);
+            background-color: #FFFFFF;
+            color: var(--text-dark);
+            cursor: pointer;
+        }
+
+        .mobile-drawer {
+            display: none;
+            position: absolute;
+            top: 68px;
+            left: 0;
+            right: 0;
+            background-color: #FFFFFF;
+            border-bottom: 1px solid var(--border);
+            box-shadow: 0 12px 24px rgba(15, 23, 42, 0.08);
+            padding: 16px 20px 24px;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .mobile-drawer.open {
+            display: flex;
+        }
+
+        .mobile-drawer a.drawer-link {
+            display: flex;
+            align-items: center;
+            min-height: 44px;
+            padding: 0 14px;
+            border-radius: 10px;
+            font-weight: 500;
+            color: var(--text-dark);
+            background-color: var(--bg-slate);
+        }
+
+        /* Hero Section */
+        .hero {
+            background-color: var(--bg-soft);
+            padding: 48px 0 64px;
+            border-bottom: 1px solid #E0F2FE;
+        }
+
+        .hero-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 40px;
+            align-items: center;
+        }
+
+        .rating-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 6px 14px;
+            border-radius: 999px;
+            background-color: #FFFFFF;
+            border: 1px solid #BAE6FD;
+            font-size: 0.875rem;
+            font-weight: 600;
+            color: var(--text-dark);
+            margin-bottom: 20px;
+            box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
+        }
+
+        .rating-badge .star {
+            color: #F59E0B;
+        }
+
+        .hero-desc {
+            font-size: 1.05rem;
+            line-height: 1.6;
+            color: var(--text-muted);
+            margin-bottom: 28px;
+            max-width: 540px;
+        }
+
+        .hero-cta-group {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .hero-image-frame {
+            width: 100%;
+            aspect-ratio: 4 / 3;
+            border-radius: 16px;
+            overflow: hidden;
+            border: 1px solid #BAE6FD;
+            background-color: #E0F2FE;
+            box-shadow: 0 12px 28px rgba(15, 23, 42, 0.08);
+        }
+
+        .hero-image-frame img,
+        .clinic-image-frame img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        /* Secciones generales */
+        .section {
+            padding: 64px 0;
+        }
+
+        .section-white {
+            background-color: #FFFFFF;
+        }
+
+        .section-slate {
+            background-color: var(--bg-slate);
+            border-top: 1px solid var(--border);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .section-soft {
+            background-color: var(--bg-soft);
+            border-top: 1px solid #E0F2FE;
+            border-bottom: 1px solid #E0F2FE;
+        }
+
+        .section-header {
+            text-align: center;
+            max-width: 620px;
+            margin: 0 auto 36px;
+        }
+
+        .section-eyebrow {
+            display: inline-block;
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            color: var(--primary);
+            margin-bottom: 8px;
+        }
+
+        /* Barra compacta de info real */
+        .info-chips-row {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 8px;
+            margin: 0 auto 32px;
+            max-width: 900px;
+        }
+
+        .info-chip {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 6px 12px;
+            border-radius: 999px;
+            background-color: var(--bg-slate);
+            border: 1px solid var(--border);
+            color: var(--text-muted);
+            font-size: 0.8125rem;
+            font-weight: 500;
+            line-height: 1.3;
+        }
+
+        .info-chip strong {
+            font-weight: 600;
+            color: var(--text-dark);
+        }
+
+        a.info-chip:hover {
+            background-color: var(--bg-soft);
+            border-color: #BAE6FD;
+            color: var(--primary);
+        }
+
+        /* Grid uniforme 2x2 de Servicios Odontológicos */
+        .services-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 24px;
+            align-items: stretch;
+        }
+
+        .service-card {
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+            background-color: #FFFFFF;
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            overflow: hidden;
+            box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .service-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 24px rgba(15, 23, 42, 0.07);
+        }
+
+        .service-card img {
+            width: 100%;
+            aspect-ratio: 16 / 10;
+            object-fit: cover;
+            display: block;
+            background-color: #E0F2FE;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .service-card-body {
+            padding: 22px;
+            display: flex;
+            flex-direction: column;
+            flex: 1;
+        }
+
+        .service-card h3 {
+            font-size: 18px;
+            font-weight: 600;
+            line-height: 1.3;
+            color: var(--text-dark);
+            margin: 0 0 8px 0;
+        }
+
+        .service-card p {
+            font-size: 15.2px;
+            line-height: 1.55;
+            color: var(--text-muted);
+            margin: 0 0 18px 0;
+        }
+
+        .service-actions {
+            margin-top: auto;
+            padding-top: 14px;
+            border-top: 1px solid #F1F5F9;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+        }
+
+        .service-link {
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: var(--primary);
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .service-link:hover {
+            color: var(--primary-hover);
+        }
+
+        .service-wa-link {
+            font-size: 0.875rem;
+            font-weight: 600;
+            color: var(--wa);
+            display: inline-flex;
+            align-items: center;
+        }
+
+        .service-wa-link:hover {
+            color: var(--wa-hover);
+        }
+
+        .services-note {
+            margin: 24px auto 0;
+            max-width: 680px;
+            text-align: center;
+            font-size: 0.84rem;
+            line-height: 1.5;
+            color: #64748B;
+        }
+
+        /* Sección Clínica */
+        .clinic-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 36px;
+            align-items: center;
+        }
+
+        .clinic-image-frame {
+            width: 100%;
+            aspect-ratio: 4 / 3;
+            border-radius: 16px;
+            overflow: hidden;
+            border: 1px solid var(--border);
+            background-color: #E0F2FE;
+            box-shadow: 0 8px 24px rgba(15, 23, 42, 0.06);
+        }
+
+        .clinic-details-list {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 12px;
+            margin-top: 24px;
+        }
+
+        .detail-item {
+            background-color: #FFFFFF;
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 14px 16px;
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+        }
+
+        .detail-label {
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            color: #64748B;
+        }
+
+        .detail-value {
+            font-size: 0.95rem;
+            font-weight: 600;
+            color: var(--text-dark);
+        }
+
+        /* Agendar Hora */
+        .booking-card {
+            max-width: 660px;
+            margin: 0 auto;
+            background-color: #FFFFFF;
+            border: 1px solid #BAE6FD;
+            border-radius: 16px;
+            padding: 28px 24px;
+            box-shadow: 0 10px 28px rgba(15, 23, 42, 0.05);
+        }
+
+        .demo-pill {
+            display: inline-block;
+            background-color: var(--bg-soft);
+            color: #0369A1;
+            border: 1px solid #BAE6FD;
+            border-radius: 999px;
+            padding: 5px 12px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            margin-bottom: 20px;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 16px;
+        }
+
+        .field {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            margin-bottom: 16px;
+        }
+
+        .field label {
+            font-size: 0.875rem;
+            font-weight: 600;
+            color: var(--text-dark);
+        }
+
+        .field input,
+        .field select {
+            width: 100%;
+            min-height: 44px;
+            padding: 10px 12px;
+            border-radius: 10px;
+            border: 1px solid #CBD5E1;
+            background-color: #FFFFFF;
+            color: var(--text-dark);
+            font-family: inherit;
+            font-size: 0.95rem;
+            outline: none;
+            transition: border-color 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .field input:focus,
+        .field select:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(2, 132, 199, 0.14);
+        }
+
+        .slots-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+        }
+
+        .slot-pill {
+            min-height: 44px;
+            border-radius: 10px;
+            border: 1px solid #CBD5E1;
+            background-color: #FFFFFF;
+            color: var(--text-dark);
+            font-family: inherit;
+            font-size: 0.9rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.15s ease;
+        }
+
+        .slot-pill:hover {
+            border-color: var(--primary);
+            background-color: var(--bg-soft);
+        }
+
+        .slot-pill.selected {
+            background-color: var(--primary);
+            border-color: var(--primary);
+            color: #FFFFFF;
+        }
+
+        .slot-error {
+            display: none;
+            margin: 4px 0 0;
+            font-size: 0.85rem;
+            font-weight: 500;
+            color: #DC2626;
+        }
+
+        .confirmation-panel {
+            display: none;
+            text-align: center;
+        }
+
+        .conf-check {
+            width: 52px;
+            height: 52px;
+            border-radius: 999px;
+            background-color: #DCFCE7;
+            color: #16A34A;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin: 0 auto 14px;
+        }
+
+        .conf-box {
+            background-color: var(--bg-slate);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 16px;
+            margin: 20px 0;
+            text-align: left;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .conf-line {
+            display: flex;
+            justify-content: space-between;
+            gap: 12px;
+            font-size: 0.9rem;
+        }
+
+        .conf-line span:first-child {
+            color: var(--text-muted);
+        }
+
+        .conf-line span:last-child {
+            font-weight: 600;
+            color: var(--text-dark);
+            text-align: right;
+        }
+
+        /* Footer */
+        .site-footer {
+            background-color: #FFFFFF;
+            border-top: 1px solid var(--border);
+            padding: 36px 0;
+            text-align: center;
+            font-size: 0.9rem;
+            color: var(--text-muted);
+        }
+
+        .site-footer strong {
+            color: var(--text-dark);
+            font-size: 1rem;
+        }
+
+        /* Botón flotante de WhatsApp */
+        .wa-float {
+            position: fixed;
+            right: 20px;
+            bottom: 20px;
+            z-index: 50;
+            width: 56px;
+            height: 56px;
+            border-radius: 999px;
+            background-color: var(--wa);
+            color: #FFFFFF;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 8px 20px rgba(22, 163, 74, 0.35);
+            transition: transform 0.2s ease, background-color 0.2s ease;
+        }
+
+        .wa-float:hover {
+            background-color: var(--wa-hover);
+            transform: scale(1.06);
+        }
+
+        /* Breakpoints Responsivos */
+        @media (min-width: 640px) {
+            .hero-cta-group {
+                flex-direction: row;
+                align-items: center;
+            }
+
+            .services-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .form-row {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .clinic-details-list {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .booking-card {
+                padding: 36px;
+            }
+        }
+
+        @media (min-width: 860px) {
+            .nav-desktop {
+                display: flex;
+            }
+
+            .menu-toggle {
+                display: none;
+            }
+
+            .hero {
+                padding: 68px 0 80px;
+            }
+
+            .hero-grid {
+                grid-template-columns: 1.05fr 0.95fr;
+            }
+
+            .clinic-grid {
+                grid-template-columns: 0.95fr 1.05fr;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Sticky Header -->
+    <header class="site-header">
+        <div class="container header-inner">
+            <a href="#inicio" class="brand">
+                <span class="brand-icon" aria-hidden="true">
+                    <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 5.5c-1.8-1.5-4.5-1.5-6 0-1.6 1.6-1.5 4.4-.6 7 .6 1.8 1.2 4.8 1.9 6.7.3.8 1.4.9 1.8.1.7-1.4 1.2-3.3 1.9-4.3.5-.7 1.5-.7 2 0 .7 1 1.2 2.9 1.9 4.3.4.8 1.5.7 1.8-.1.7-1.9 1.3-4.9 1.9-6.7.9-2.6 1-5.4-.6-7-1.5-1.5-4.2-1.5-6 0z"/>
+                    </svg>
+                </span>
+                <span>Real Dent</span>
+            </a>
+
+            <div class="nav-desktop">
+                <nav class="nav-links" aria-label="Navegación principal">
+                    <a href="#inicio">Inicio</a>
+                    <a href="#servicios">Servicios</a>
+                    <a href="#clinica">Clínica</a>
+                    <a href="#agendar">Agendar</a>
+                </nav>
+                <a href="#agendar" class="btn btn-primary">Agendar Hora</a>
+            </div>
+
+            <button type="button" id="menuToggle" class="menu-toggle" aria-label="Abrir menú" aria-expanded="false">
+                <svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/>
+                </svg>
+            </button>
+        </div>
+
+        <div id="mobileDrawer" class="mobile-drawer" aria-label="Menú móvil">
+            <a href="#inicio" class="drawer-link">Inicio</a>
+            <a href="#servicios" class="drawer-link">Servicios</a>
+            <a href="#clinica" class="drawer-link">Clínica</a>
+            <a href="#agendar" class="drawer-link">Agendar</a>
+            <a href="#agendar" class="btn btn-primary" style="margin-top: 6px; width: 100%;">Agendar Hora</a>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="inicio" class="hero">
+        <div class="container">
+            <div class="hero-grid">
+                <div>
+                    <div class="rating-badge">
+                        <span class="star" aria-hidden="true">★</span>
+                        <span>4.9 ★ en Google · 80 reseñas</span>
+                    </div>
+                    <h1 class="hero-title">Tu sonrisa en las mejores manos en <span>San Fernando</span></h1>
+                    <p class="hero-desc">
+                        En Real Dent - Clínica Odontológica ofrecemos atención cercana, moderna y profesional en pleno centro de San Fernando. Agenda tu evaluación fácil y rápido.
+                    </p>
+                    <div class="hero-cta-group">
+                        <a href="#agendar" class="btn btn-primary">Agendar Hora</a>
+                        <a href="https://wa.me/56996703651?text=Hola%20Real%20Dent,%20quisiera%20consultar%20por%20una%20hora." target="_blank" rel="noopener noreferrer" class="btn btn-wa">WhatsApp Directo</a>
+                    </div>
+                </div>
+
+                <div class="hero-image-frame">
+                    <img
+                        src="https://images.unsplash.com/photo-1629909613654-28e377c37b09?auto=format&fit=crop&w=1000&q=80"
+                        alt="Clínica odontológica moderna Real Dent en San Fernando"
+                        loading="eager"
+                        referrerpolicy="no-referrer"
+                        data-fallback-label="Real Dent · Clínica Odontológica"
+                        onerror="applyImgFallback(this)"
+                    >
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Servicios Odontológicos (4 tarjetas en grid 2x2) -->
+    <section id="servicios" class="section section-white">
+        <div class="container">
+            <div class="section-header" style="margin-bottom: 20px;">
+                <span class="section-eyebrow">Tratamientos</span>
+                <h2 class="section-h2">Servicios Odontológicos</h2>
+                <p class="section-subtitle">Cuidamos tu salud bucal con atención personalizada para cada etapa y necesidad.</p>
+            </div>
+
+            <!-- Barra compacta con info real de Real Dent -->
+            <div class="info-chips-row" aria-label="Información de atención de Real Dent">
+                <span class="info-chip">Cita previa recomendada</span>
+                <span class="info-chip">Lunes a Sábado (con colación)</span>
+                <span class="info-chip">España 540, Loc 5 y 6</span>
+                <span class="info-chip"><strong>4.9★</strong> en Google (80 reseñas)</span>
+                <a href="https://wa.me/56996703651?text=Hola%20Real%20Dent,%20quisiera%20consultar%20por%20una%20hora." target="_blank" rel="noopener noreferrer" class="info-chip">
+                    WhatsApp: <strong>+56 9 9670 3651</strong>
+                </a>
+            </div>
+
+            <div class="services-grid">
+                <article class="service-card">
+                    <img
+                        src="https://images.unsplash.com/photo-1609840114035-3c981b782dfe?auto=format&fit=crop&w=800&q=80"
+                        alt="Limpieza Dental"
+                        loading="eager"
+                        referrerpolicy="no-referrer"
+                        data-fallback-label="Limpieza Dental"
+                        onerror="applyImgFallback(this)"
+                    >
+                    <div class="service-card-body">
+                        <h3>Limpieza Dental</h3>
+                        <p>Destartraje con ultrasonido y profilaxis para prevenir caries y mantener encías sanas.</p>
+                        <div class="service-actions">
+                            <a href="#agendar" class="service-link" data-service="Limpieza Dental">Agendar evaluación &rarr;</a>
+                            <a href="https://wa.me/56996703651?text=Hola%20Real%20Dent,%20quiero%20consultar%20por%20Limpieza%20Dental." target="_blank" rel="noopener noreferrer" class="service-wa-link">WhatsApp</a>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="service-card">
+                    <img
+                        src="https://images.unsplash.com/photo-1579684385127-1ef15d508118?auto=format&fit=crop&w=800&q=80"
+                        alt="Ortodoncia"
+                        loading="eager"
+                        referrerpolicy="no-referrer"
+                        data-fallback-label="Ortodoncia"
+                        onerror="applyImgFallback(this)"
+                    >
+                    <div class="service-card-body">
+                        <h3>Ortodoncia</h3>
+                        <p>Alineación dental con brackets y controles periódicos para mejorar mordida y estética.</p>
+                        <div class="service-actions">
+                            <a href="#agendar" class="service-link" data-service="Ortodoncia">Agendar evaluación &rarr;</a>
+                            <a href="https://wa.me/56996703651?text=Hola%20Real%20Dent,%20quiero%20consultar%20por%20Ortodoncia." target="_blank" rel="noopener noreferrer" class="service-wa-link">WhatsApp</a>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="service-card">
+                    <img
+                        src="https://images.unsplash.com/photo-1598256989800-fe5f95da9787?auto=format&fit=crop&w=800&q=80"
+                        alt="Blanqueamiento Dental"
+                        loading="eager"
+                        referrerpolicy="no-referrer"
+                        data-fallback-label="Blanqueamiento Dental"
+                        onerror="applyImgFallback(this)"
+                    >
+                    <div class="service-card-body">
+                        <h3>Blanqueamiento Dental</h3>
+                        <p>Tratamientos clínicos seguros para aclarar el tono de tus dientes y realzar tu sonrisa.</p>
+                        <div class="service-actions">
+                            <a href="#agendar" class="service-link" data-service="Blanqueamiento Dental">Agendar evaluación &rarr;</a>
+                            <a href="https://wa.me/56996703651?text=Hola%20Real%20Dent,%20quiero%20consultar%20por%20Blanqueamiento%20Dental." target="_blank" rel="noopener noreferrer" class="service-wa-link">WhatsApp</a>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="service-card">
+                    <img
+                        src="https://images.unsplash.com/photo-1588776814546-daab30f310ce?auto=format&fit=crop&w=800&q=80"
+                        alt="Urgencias Dentales"
+                        loading="eager"
+                        referrerpolicy="no-referrer"
+                        data-fallback-label="Urgencias Dentales"
+                        onerror="applyImgFallback(this)"
+                    >
+                    <div class="service-card-body">
+                        <h3>Urgencias Dentales</h3>
+                        <p>Atención prioritaria frente a dolor agudo, fracturas dentales o molestias repentinas.</p>
+                        <div class="service-actions">
+                            <a href="#agendar" class="service-link" data-service="Urgencias Dentales">Agendar evaluación &rarr;</a>
+                            <a href="https://wa.me/56996703651?text=Hola%20Real%20Dent,%20necesito%20coordinar%20una%20Urgencia%20Dental." target="_blank" rel="noopener noreferrer" class="service-wa-link">WhatsApp</a>
+                        </div>
+                    </div>
+                </article>
+            </div>
+
+            <p class="services-note">
+                Lista de tratamientos referencial y editable según el catálogo real de la clínica.
+            </p>
+        </div>
+    </section>
+
+    <!-- Sobre la Clínica / Ubicación -->
+    <section id="clinica" class="section section-slate">
+        <div class="container">
+            <div class="clinic-grid">
+                <div class="clinic-image-frame">
+                    <img
+                        src="https://images.unsplash.com/photo-1588776814546-1ffcf47267a5?auto=format&fit=crop&w=1000&q=80"
+                        alt="Consulta odontológica moderna de Real Dent"
+                        loading="eager"
+                        referrerpolicy="no-referrer"
+                        data-fallback-label="Real Dent · San Fernando"
+                        onerror="applyImgFallback(this)"
+                    >
+                </div>
+
+                <div>
+                    <span class="section-eyebrow">Sobre la Clínica</span>
+                    <h2 class="section-h2">Encuéntranos en el centro de San Fernando</h2>
+                    <p class="section-subtitle">
+                        Atención odontológica de confianza en un ambiente cómodo y moderno. Visítanos con cita previa en España 540, Loc 5 y 6.
+                    </p>
+
+                    <div class="clinic-details-list">
+                        <div class="detail-item">
+                            <span class="detail-label">Dirección</span>
+                            <span class="detail-value">España 540, Loc 5 y 6, San Fernando</span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label">Teléfono / WhatsApp</span>
+                            <a href="tel:+56996703651" class="detail-value" style="color: #0284C7;">+56 9 9670 3651</a>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label">Horario</span>
+                            <span class="detail-value">Lunes a Sábado (con horario de colación)</span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label">Calificación</span>
+                            <span class="detail-value">4.9 estrellas en Google (80 reseñas)</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Agendar Hora Online -->
+    <section id="agendar" class="section section-soft">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-eyebrow">Reserva en línea</span>
+                <h2 class="section-h2">Agendar Hora Online</h2>
+                <p class="section-subtitle">Elige tu servicio, fecha y horario preferido para probar cómo funciona el agendamiento.</p>
+            </div>
+
+            <div class="booking-card">
+                <div class="demo-pill">
+                    Vista de ejemplo — las horas mostradas son simuladas
+                </div>
+
+                <form id="bookingForm">
+                    <div class="form-row">
+                        <div class="field">
+                            <label for="service">Servicio</label>
+                            <select id="service" required>
+                                <option value="Limpieza Dental">Limpieza Dental</option>
+                                <option value="Ortodoncia">Ortodoncia</option>
+                                <option value="Blanqueamiento Dental">Blanqueamiento Dental</option>
+                                <option value="Urgencias Dentales">Urgencias Dentales</option>
+                            </select>
+                        </div>
+                        <div class="field">
+                            <label for="date">Fecha</label>
+                            <input type="date" id="date" required>
+                        </div>
+                    </div>
+
+                    <div class="field">
+                        <label>Horarios disponibles</label>
+                        <div id="slotsGrid" class="slots-grid"></div>
+                        <p id="slotError" class="slot-error">Por favor selecciona un horario para continuar.</p>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="field">
+                            <label for="patientName">Nombre</label>
+                            <input type="text" id="patientName" placeholder="Ej: Camila González" required>
+                        </div>
+                        <div class="field">
+                            <label for="patientPhone">Teléfono</label>
+                            <input type="tel" id="patientPhone" placeholder="Ej: +56 9 1234 5678" required>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: 4px;">
+                        Confirmar Reserva de Ejemplo
+                    </button>
+                </form>
+
+                <div id="confirmationPanel" class="confirmation-panel">
+                    <div class="conf-check" aria-hidden="true">✓</div>
+                    <h3 style="font-size: 1.35rem; font-weight: 700; color: #0F172A; margin-bottom: 6px;">¡Reserva de ejemplo confirmada!</h3>
+                    <p style="font-size: 0.95rem; color: #475569; margin: 0;">En la versión real, esta reserva se sincroniza con tu Google Calendar o WhatsApp.</p>
+
+                    <div class="conf-box">
+                        <div class="conf-line"><span>Paciente:</span><span id="cName"></span></div>
+                        <div class="conf-line"><span>Teléfono:</span><span id="cPhone"></span></div>
+                        <div class="conf-line"><span>Servicio:</span><span id="cService"></span></div>
+                        <div class="conf-line"><span>Fecha y hora:</span><span id="cDateTime"></span></div>
+                    </div>
+
+                    <div style="display: flex; flex-direction: column; gap: 10px;">
+                        <a id="cWaLink" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-wa">Enviar resumen por WhatsApp</a>
+                        <button type="button" id="resetBooking" class="btn btn-outline">Hacer otra prueba</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+        <div class="container">
+            <strong>Real Dent - Clínica Odontológica</strong>
+            <p style="margin: 6px 0 0;">España 540, Loc 5 y 6, San Fernando · +56 9 9670 3651 · Lunes a Sábado</p>
+            <p style="margin: 8px 0 0; font-size: 0.8rem; color: #64748B;">Maqueta demostrativa creada para presentación.</p>
+        </div>
+    </footer>
+
+    <!-- Floating WhatsApp Button -->
+    <a href="https://wa.me/56996703651?text=Hola%20Real%20Dent,%20quiero%20agendar%20una%20hora." target="_blank" rel="noopener noreferrer" class="wa-float" aria-label="Escribir por WhatsApp a Real Dent">
+        <svg width="28" height="28" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.099.824z"/>
+        </svg>
+    </a>
+
+    <script>
+        // Fallback SVG azul suave si falla una imagen externa en el celular
+        function applyImgFallback(img) {
+            var label = img.getAttribute('data-fallback-label') || 'Real Dent';
+            var svg = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500">' +
+                '<rect width="800" height="500" fill="#E0F2FE"/>' +
+                '<circle cx="400" cy="215" r="56" fill="#FFFFFF" stroke="#BAE6FD" stroke-width="4"/>' +
+                '<path d="M400 185c-11-9-27-9-36 0-10 10-9 26-4 42 4 11 7 29 11 40 2 5 8 5 11 1 4-8 7-20 11-26 3-4 9-4 12 0 4 6 7 18 11 26 2 5 9 4 11-1 4-11 8-29 11-40 5-16 6-32-4-42-9-9-25-9-36 0z" fill="#0284C7"/>' +
+                '<text x="400" y="320" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="26" font-weight="600" fill="#0369A1">' + label + '</text>' +
+                '</svg>';
+            img.onerror = null;
+            img.src = 'data:image/svg+xml;charset=UTF-8,' + encodeURIComponent(svg);
+        }
+
+        (function () {
+            // Menú móvil
+            var menuToggle = document.getElementById('menuToggle');
+            var mobileDrawer = document.getElementById('mobileDrawer');
+            if (menuToggle && mobileDrawer) {
+                menuToggle.addEventListener('click', function () {
+                    var isOpen = mobileDrawer.classList.toggle('open');
+                    menuToggle.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+                });
+                mobileDrawer.querySelectorAll('a').forEach(function (link) {
+                    link.addEventListener('click', function () {
+                        mobileDrawer.classList.remove('open');
+                        menuToggle.setAttribute('aria-expanded', 'false');
+                    });
+                });
+            }
+
+            // Fecha por defecto (mañana)
+            var dateInput = document.getElementById('date');
+            var today = new Date();
+            today.setDate(today.getDate() + 1);
+            var yyyy = today.getFullYear();
+            var mm = String(today.getMonth() + 1).padStart(2, '0');
+            var dd = String(today.getDate()).padStart(2, '0');
+            var defaultDate = yyyy + '-' + mm + '-' + dd;
+            dateInput.min = defaultDate;
+            dateInput.value = defaultDate;
+
+            // Pre-seleccionar servicio al hacer clic en una tarjeta
+            var serviceSelect = document.getElementById('service');
+            document.querySelectorAll('.service-link').forEach(function (link) {
+                link.addEventListener('click', function () {
+                    var chosen = link.getAttribute('data-service');
+                    if (chosen) serviceSelect.value = chosen;
+                });
+            });
+
+            // Horarios simulados
+            var slots = ['09:30', '10:30', '11:30', '15:00', '16:00', '17:30'];
+            var selectedSlot = '';
+            var slotsGrid = document.getElementById('slotsGrid');
+            var slotError = document.getElementById('slotError');
+
+            function renderSlots() {
+                slotsGrid.innerHTML = '';
+                slots.forEach(function (time) {
+                    var btn = document.createElement('button');
+                    btn.type = 'button';
+                    btn.textContent = time;
+                    btn.className = 'slot-pill' + (selectedSlot === time ? ' selected' : '');
+                    btn.addEventListener('click', function () {
+                        selectedSlot = time;
+                        slotError.style.display = 'none';
+                        renderSlots();
+                    });
+                    slotsGrid.appendChild(btn);
+                });
+            }
+            renderSlots();
+
+            // Confirmación inline de la reserva de ejemplo
+            var form = document.getElementById('bookingForm');
+            var confirmationPanel = document.getElementById('confirmationPanel');
+            var resetBooking = document.getElementById('resetBooking');
+
+            form.addEventListener('submit', function (e) {
+                e.preventDefault();
+                if (!selectedSlot) {
+                    slotError.style.display = 'block';
+                    return;
+                }
+
+                var name = document.getElementById('patientName').value.trim();
+                var phone = document.getElementById('patientPhone').value.trim();
+                var service = serviceSelect.value;
+                var dateVal = dateInput.value;
+
+                document.getElementById('cName').textContent = name;
+                document.getElementById('cPhone').textContent = phone;
+                document.getElementById('cService').textContent = service;
+                document.getElementById('cDateTime').textContent = dateVal + ' · ' + selectedSlot + ' hrs';
+
+                var msg = 'Hola Real Dent, quiero consultar por una hora:\n' +
+                          'Paciente: ' + name + '\n' +
+                          'Servicio: ' + service + '\n' +
+                          'Fecha: ' + dateVal + ' a las ' + selectedSlot + ' hrs\n' +
+                          'Teléfono: ' + phone;
+                document.getElementById('cWaLink').href = 'https://wa.me/56996703651?text=' + encodeURIComponent(msg);
+
+                form.style.display = 'none';
+                confirmationPanel.style.display = 'block';
+            });
+
+            resetBooking.addEventListener('click', function () {
+                form.reset();
+                dateInput.value = defaultDate;
+                selectedSlot = '';
+                renderSlots();
+                confirmationPanel.style.display = 'none';
+                form.style.display = 'block';
+            });
+        })();
+    </script>
+</body>
+</html>
